@@ -60,6 +60,7 @@ Agent 系統的兩大主題：**① 模型怎麼呼叫工具並與程式互動**
 
 * 把對話當知識檢索：[vector_db_vs_relational_for_chat_memory](../02_RAG_Retrieval/vector_db_vs_relational_for_chat_memory.md)
 * 驗證 Agent 行為：[llm_agent_eval_harness](../04_Eval_Optimization/llm_agent_eval_harness.md)
+* 一次 chat 請求的 6 個步驟與時間花在哪：[llm_chat_request_lifecycle](../04_Eval_Optimization/llm_chat_request_lifecycle.md)
 * 本機推論效能與 context：[local_llm_serving_performance](../04_Eval_Optimization/local_llm_serving_performance.md)
 * 出問題怎麼排查：[local_ollama_gpu_and_docker_connectivity](../../03_Playbooks_Runbooks/troubleshooting/local_ollama_gpu_and_docker_connectivity.md)
 * 資料庫儲存模式：[sqlite_fixed_dataset_pattern](../../02_Infra_Architecture/02_Databases_Storage/sqlite_fixed_dataset_pattern.md)

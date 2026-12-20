@@ -79,6 +79,7 @@ Get-Content "$env:LOCALAPPDATA\Ollama\server.log" -Wait -Tail 30
 
 ## 相關筆記
 
+* 一次請求經過哪些步驟、時間花在哪：[llm_chat_request_lifecycle](llm_chat_request_lifecycle.md)
 * 評測不同模型／設定：[llm_agent_eval_harness](llm_agent_eval_harness.md)
 * 工具定義的 context 成本：[tool_calling_template_rendering](../03_Agents_Workflows/tool_calling_template_rendering.md)
 * 歷史累積：[conversation_history_and_persistence](../03_Agents_Workflows/conversation_history_and_persistence.md)

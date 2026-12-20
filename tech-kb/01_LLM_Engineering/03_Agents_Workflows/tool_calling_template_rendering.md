@@ -93,6 +93,7 @@ Ollama 解析後交給程式的是標準的 `message.tool_calls`，程式再執�
 
 ## 相關筆記
 
+* 一次請求的完整流程：[llm_chat_request_lifecycle](../04_Eval_Optimization/llm_chat_request_lifecycle.md)
 * 迴圈與備援：[agent_loop_tool_execution](agent_loop_tool_execution.md)
 * 協定面：[mcp_protocol_and_tool_design](mcp_protocol_and_tool_design.md)
 * Context 成本：[local_llm_serving_performance](../04_Eval_Optimization/local_llm_serving_performance.md)
