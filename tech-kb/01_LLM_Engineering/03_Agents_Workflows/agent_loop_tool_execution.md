@@ -71,6 +71,7 @@ flowchart TD
 
 ## 相關筆記
 
+* 寫入類工具執行前的人工確認：[human_in_the_loop_tool_confirmation](human_in_the_loop_tool_confirmation.md)
 * 一次工具呼叫的時序（兩次請求、KV Cache）：[tool_call_sequence_walkthrough](tool_call_sequence_walkthrough.md)
 * 工具定義如何變成提示：[tool_calling_template_rendering](tool_calling_template_rendering.md)
 * 協定與工具設計：[mcp_protocol_and_tool_design](mcp_protocol_and_tool_design.md)
