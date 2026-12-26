@@ -29,6 +29,7 @@ Agent 系統的兩大主題：**① 模型怎麼呼叫工具並與程式互動**
 | 筆記 | 一句話 | 主要內容 |
 |---|---|---|
 | [tool_calling_template_rendering](tool_calling_template_rendering.md) | 模型不懂 MCP，是引擎的模板把工具定義渲染成文字 | OpenAI `tools` JSON → Qwen3 `TEMPLATE` 渲染後的實際提示 → `<tool_call>` 反向解析；這個原理解釋的現象表 |
+| [tool_call_sequence_walkthrough](tool_call_sequence_walkthrough.md) | 一次工具呼叫＝兩次請求；時序圖看每一步送什麼、收什麼 | 天氣範例時序圖、四個階段、`messages` 如何變長、KV Cache 前綴命中、`content` 不保證為空 |
 | [agent_loop_tool_execution](agent_loop_tool_execution.md) | 模型只「提出」呼叫，執行的是程式 | 迴圈流程圖、輪數上限、「一輪」的定義與 log 時機、同一輪多個呼叫的限制、工具呼叫被當成文字時的備援、system prompt 與取樣設定 |
 | [mcp_protocol_and_tool_design](mcp_protocol_and_tool_design.md) | MCP 標準化工具描述與呼叫；工具設計決定模型好不好用 | Client / Server / Tools / Resources / Prompts、`tools/list` 與 `tools/call` 時序圖、7 條工具設計守則 |
 | [conversation_history_and_persistence](conversation_history_and_persistence.md) | 每次請求都要重送歷史，且要保持 tool call 配對 | 按則數 vs. 按回合截斷、記憶體快取與懶載入、整輪成功才批次落盤（失敗回滾）、給模型看 vs. 給人看的兩種歷史、重整後對話消失的原因、進階的滾動摘要（演算法、摘要如何存 DB、陷阱）|
@@ -50,6 +51,7 @@ Agent 系統的兩大主題：**① 模型怎麼呼叫工具並與程式互動**
 | 中途失敗時資料庫為什麼不能留半截對話？ | [conversation_history_and_persistence](conversation_history_and_persistence.md)（原子寫入） |
 | 重整頁面後對話消失？ | [conversation_history_and_persistence](conversation_history_and_persistence.md)（實務提醒） |
 | 前端怎麼讀 SSE？什麼時候不該串流？ | [sse_streaming_chat_api](sse_streaming_chat_api.md) |
+| 一次工具呼叫實際送了幾次請求？第二次為什麼比較快？ | [tool_call_sequence_walkthrough](tool_call_sequence_walkthrough.md) |
 | 「第 N 輪結束」到底指什麼？ | [agent_loop_tool_execution](agent_loop_tool_execution.md)（一輪的定義） |
 | 長對話怎麼用「近期原文 + 早期摘要」？摘要要存 DB 嗎？ | [conversation_history_and_persistence](conversation_history_and_persistence.md)（第 5 節） |
 | 對話記憶要不要用向量資料庫？ | [vector_db_vs_relational_for_chat_memory](../02_RAG_Retrieval/vector_db_vs_relational_for_chat_memory.md) |

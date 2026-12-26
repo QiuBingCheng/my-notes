@@ -44,6 +44,8 @@ flowchart TD
 
 ## 備援：工具呼叫被當成文字輸出
 
+這主要發生在**本機小模型**或**模板／解析設定與模型不符**（例如推論伺服器沒開對應的 tool parser）；高階託管模型很少見，用雲端 API 時通常不需要這個備援。
+
 小模型有時沒照格式輸出 `<tool_call>` 標籤（或標籤壞掉），推論引擎解析不出，`tool_calls` 是空的，JSON 就變成「回答文字」。原因見 [tool_calling_template_rendering](tool_calling_template_rendering.md)。
 
 備援做法：從回覆文字中掃描 JSON，還原成真正的工具呼叫，且只接受：
@@ -69,6 +71,7 @@ flowchart TD
 
 ## 相關筆記
 
+* 一次工具呼叫的時序（兩次請求、KV Cache）：[tool_call_sequence_walkthrough](tool_call_sequence_walkthrough.md)
 * 工具定義如何變成提示：[tool_calling_template_rendering](tool_calling_template_rendering.md)
 * 協定與工具設計：[mcp_protocol_and_tool_design](mcp_protocol_and_tool_design.md)
 * 歷史與持久化：[conversation_history_and_persistence](conversation_history_and_persistence.md)
