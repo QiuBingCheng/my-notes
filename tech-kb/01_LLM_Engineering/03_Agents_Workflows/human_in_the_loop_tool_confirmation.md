@@ -150,7 +150,7 @@ sequenceDiagram
   ```
 
   * `min(HEARTBEAT, remaining)`：每次最多等一個心跳間隔，不會一次睡到逾時。
-  * `asyncio.shield(fut)`：`wait_for` 逾時時會取消它包住的東西；用 `shield` 保護，`fut` 才不會被順手取消，之後 `set_result()` 還喚醒得了。
+  * `asyncio.shield(fut)`：`wait_for` 逾時時會取消它包住的東西；用 `shield` 保護，`fut` 才不會被順手取消，之後 `set_result()` 還喚醒得了。沒有它的後果：逾時後 `fut` 已被取消，使用者再按確認時 `set_result()` 會丟 `InvalidStateError`（實測與原理見 [python_asyncio_wait_for_and_shield](../../02_Infra_Architecture/05_Languages_Runtimes/python_asyncio_wait_for_and_shield.md)）。
   * `TimeoutError` 時送出 `waiting`：保持連線活動，**也是偵測斷線的機會**——使用者關掉頁面時，伺服器要等到下一次寫出才會發現連線斷了；不送心跳就得等到完整逾時。
 * **三個出口**：同意／拒絕（`fut` 完成）、逾時（`approved is None`）、斷線／關閉（`aclosing` 觸發 `finally`，清掉 `pending`）。
 
@@ -168,6 +168,7 @@ sequenceDiagram
 
 ## 相關筆記
 
+* `wait_for` / `shield` 的取消機制與實測：[python_asyncio_wait_for_and_shield](../../02_Infra_Architecture/05_Languages_Runtimes/python_asyncio_wait_for_and_shield.md)
 * 迴圈、輪數上限與備援：[agent_loop_tool_execution](agent_loop_tool_execution.md)
 * 協定與工具設計（annotations 屬於工具描述的一部分）：[mcp_protocol_and_tool_design](mcp_protocol_and_tool_design.md)
 * SSE 事件格式與前後端分工：[sse_streaming_chat_api](sse_streaming_chat_api.md)
